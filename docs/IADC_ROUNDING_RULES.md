@@ -1,6 +1,6 @@
 # IADC WellSharp Rounding Rules Implementation
 
-This document details the International Association of Drilling Contractors (**IADC WellSharp**) rounding rules and their implementation across the **5KR Kill Sheet** calculation engine.
+This document details the International Association of Drilling Contractors (**IADC WellSharp**) rounding rules and their implementation across the **Kill Sheet (Kirk Keel)** calculation engine.
 
 ---
 
