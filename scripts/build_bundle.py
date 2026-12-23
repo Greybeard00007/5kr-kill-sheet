@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Bundle builder script for 5KR Kill Sheet.
+Bundle builder script for Kill Sheet (Kirk Keel).
 Embeds src/component.js into the template script within src/index.html
 while preserving all bundle formatting and slash-escaping for HTML parsers.
 """

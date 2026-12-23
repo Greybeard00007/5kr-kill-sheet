@@ -1,6 +1,6 @@
 /**
  * Comprehensive Unit Tests for IADC WellSharp Decimal Places & Rounding Rules
- * in 5KR Kill Sheet.
+ * in Kill Sheet (Kirk Keel).
  *
  * To run: node tests/test_iadc_calculations.js
  */

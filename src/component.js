@@ -32,7 +32,7 @@ const num = (v, d) => (isFinite(v) ? v.toLocaleString('en-US', { minimumFraction
 
 class Component extends DCLogic {
   state = {
-    step: 1, tab: 'sheet', method: 'ww', geomTab: 'string', wellName: 'Well 5KR-14H',
+    step: 1, tab: 'sheet', method: 'ww', geomTab: 'string', wellName: 'Demo Well 14H',
     sys: 'us', over: {}, draft: {}, exportOpen: false, exported: {},
     actStk: '', actP: '', actuals: [],
     f: {
@@ -343,13 +343,13 @@ class Component extends DCLogic {
       + '<td style="' + cell + ';text-align:right;font:700 10.5px ui-monospace,monospace;color:#8a5c05">' + this.disp(r.pdp, 'press') + '</td>'
       + '<td style="' + cell + ';text-align:right;font:400 10px ui-monospace,monospace;color:#2b5fa8">' + this.disp(r.cp, 'press') + '</td></tr>').join('');
     const th = t => '<th style="text-align:right;padding:5px 7px;border-bottom:1.5px solid #111;font:700 8px sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5b5750">' + t + '</th>';
-    return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Kill sheet — ' + esc(this.state.wellName) + '</title>'
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Kill Sheet — ' + esc(this.state.wellName) + ' — Kirk Keel</title>'
       + '<style>@page{size:letter;margin:0.45in}html,body{margin:0;background:#fff;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head>'
       + '<body><div style="font-family:sans-serif;width:100%">'
       + '<div style="display:flex;align-items:flex-end;gap:12px;border-bottom:2px solid #111;padding-bottom:9px">'
-      + '<div><div style="display:flex;align-items:baseline;gap:1px"><span style="font:700 26px/1 ui-monospace,monospace;color:#c8860d">5</span>'
-      + '<span style="font:700 26px/1 ui-monospace,monospace;color:#111">K</span><span style="font:700 26px/1 ui-monospace,monospace;color:#1f8a4c">R</span></div>'
-      + '<div style="margin-top:3px;font:700 8px/1 sans-serif;letter-spacing:.4em;text-transform:uppercase;color:#6b675f">Oil</div></div>'
+      + '<div><div style="display:flex;align-items:baseline;gap:1px"><span style="font:700 26px/1 ui-monospace,monospace;color:#c8860d">K</span>'
+      + '<span style="font:700 26px/1 ui-monospace,monospace;color:#111">K</span></div>'
+      + '<div style="margin-top:3px;font:700 8px/1 sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#6b675f">Kirk Keel</div></div>'
       + '<div style="flex:1"><div style="font:700 15px/1 sans-serif;letter-spacing:.16em;text-transform:uppercase">Well kill sheet</div>'
       + '<div style="margin-top:4px;font:400 9.5px/1 ui-monospace,monospace;color:#6b675f">' + esc(this.methodName()) + ' · ' + (f.wellType === 'horizontal' ? 'HORIZONTAL' : f.wellType.toUpperCase()) + ' · ' + SYS[this.state.sys].label + ' UNITS</div></div>'
       + '<div style="text-align:right;font:400 9px/1.5 ui-monospace,monospace;color:#6b675f">' + esc(this.state.wellName)
@@ -377,7 +377,7 @@ class Component extends DCLogic {
       + '<div style="width:104px"></div><div style="flex:1.4">Name</div><div style="flex:1.6">Signature</div><div style="width:104px">Date / time</div></div>'
       + sig + '</div>'
       + '<div style="margin-top:16px;border-top:1px solid #cfcbc3;padding-top:6px;font:400 8px/1.4 ui-monospace,monospace;color:#8a867e">'
-      + 'Planned values only. Verify against rig instrumentation and well-specific well control programme before use. Calculated in accordance with IADC WellSharp rounding rules (KMW round up to 0.1, LOT/MAMW round down to 0.1, MAASP round down whole, FCP round up whole, W&W step-down round down whole).</div>'
+      + 'Planned values only. Verify against rig instrumentation and well-specific well control programme before use. Calculated in accordance with IADC WellSharp rounding rules (KMW round up to 0.1, LOT/MAMW round down to 0.1, MAASP round down whole, FCP round up whole, W&W step-down round down whole). Kirk Keel · kill.kirkkeel.com</div>'
       + '</div></body></html>';
   }
   printSheet(c) {
@@ -403,7 +403,7 @@ class Component extends DCLogic {
     img.src = url;
   }
   async share(c) {
-    const uP = this.u('press'), text = ['5KR OIL — WELL KILL', this.state.wellName, this.methodName(),
+    const uP = this.u('press'), text = ['KIRK KEEL — WELL KILL', this.state.wellName, this.methodName(),
       'KMW ' + this.disp(c.kmw,'dens') + ' ' + this.u('dens').u,
       'ICP ' + this.disp(c.icp,'press') + ' ' + uP.u + ' → FCP ' + this.disp(c.fcp,'press') + ' ' + uP.u,
       'Strokes to bit ' + num(Math.round(c.sBit),0) + ' · total ' + num(Math.round(c.total),0),
